@@ -1,46 +1,23 @@
-// Esperar a que el DOM cargue por completo
-document.addEventListener('DOMContentLoaded', () => {
-  
-  // --- Lógica del Modo Oscuro ---
-  const btnTema = document.getElementById('btn-tema');
-  const body = document.body;
+const btnTema = document.getElementById('btn-tema');
+const btnCompartir = document.getElementById('btn-compartir');
+const mensajeEstado = document.getElementById('mensaje-estado');
 
-  btnTema.addEventListener('click', () => {
-    body.classList.toggle('modo-oscuro');
-    
-    // Actualizar el texto del botón según el estado
-    if (body.classList.contains('modo-oscuro')) {
-      btnTema.textContent = 'Cambiar a Modo Claro';
-    } else {
-      btnTema.textContent = 'Cambiar a Modo Oscuro';
-    }
-  });
+// Cambiar entre modo claro y oscuro
+btnTema.addEventListener('click', () => {
+  document.body.classList.toggle('oscuro');
+  const esOscuro = document.body.classList.contains('oscuro');
+  btnTema.textContent = esOscuro ? 'Modo Claro' : 'Modo Oscuro';
+});
 
-  // --- Lógica del Contador ---
-  const valorContador = document.getElementById('valor-contador');
-  const btnSumar = document.getElementById('btn-sumar');
-  const btnRestar = document.getElementById('btn-restar');
-  const btnReiniciar = document.getElementById('btn-reiniciar');
-
-  let cuenta = 0;
-
-  function actualizarPantalla() {
-    valorContador.textContent = cuenta;
+// Copiar el enlace de la página al portapapeles
+btnCompartir.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(window.location.href);
+    mensajeEstado.textContent = '¡Enlace copiado al portapapeles!';
+    setTimeout(() => {
+      mensajeEstado.textContent = '';
+    }, 2500);
+  } catch (err) {
+    mensajeEstado.textContent = 'Copia el enlace desde la barra superior.';
   }
-
-  btnSumar.addEventListener('click', () => {
-    cuenta++;
-    actualizarPantalla();
-  });
-
-  btnRestar.addEventListener('click', () => {
-    cuenta--;
-    actualizarPantalla();
-  });
-
-  btnReiniciar.addEventListener('click', () => {
-    cuenta = 0;
-    actualizarPantalla();
-  });
-
 });

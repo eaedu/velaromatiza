@@ -1,114 +1,145 @@
 :root {
-  --fondo: #f4f6f8;
+  --fondo: #f6f3ee;
   --tarjeta: #ffffff;
-  --texto: #1e293b;
-  --primario: #2563eb;
-  --primario-hover: #1d4ed8;
-  --borde: #e2e8f0;
+  --texto: #2c2623;
+  --subtexto: #6e635d;
+  --borde: #e5ddd3;
+  --acento: #b87d4b;
+  --acento-hover: #9e6738;
+  --btn-fondo: #faf8f5;
 }
 
-/* Variables cuando se activa el modo oscuro */
-body.modo-oscuro {
-  --fondo: #0f172a;
-  --tarjeta: #1e293b;
-  --texto: #f8fafc;
-  --primario: #3b82f6;
-  --primario-hover: #60a5fa;
-  --borde: #334155;
+body.oscuro {
+  --fondo: #161413;
+  --tarjeta: #211e1c;
+  --texto: #f4efe9;
+  --subtexto: #b5aba3;
+  --borde: #36302c;
+  --acento: #d49661;
+  --acento-hover: #e0a675;
+  --btn-fondo: #2a2623;
 }
 
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
 body {
-  font-family: system-ui, -apple-system, sans-serif;
   background-color: var(--fondo);
   color: var(--texto);
-  transition: background-color 0.3s, color 0.3s;
   min-height: 100vh;
   display: flex;
-  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.encabezado {
+.tarjeta-bio {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 24px;
+  padding: 28px 24px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+  text-align: center;
+}
+
+.barra-superior {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  padding: 1.5rem 2rem;
-  background-color: var(--tarjeta);
-  border-bottom: 1px solid var(--borde);
+  margin-bottom: 20px;
 }
 
-.contenedor {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 2rem;
-}
-
-.tarjeta {
-  background-color: var(--tarjeta);
-  border: 1px solid var(--borde);
-  border-radius: 12px;
-  padding: 2.5rem;
-  max-width: 450px;
-  width: 100%;
-  text-align: center;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-}
-
-.tarjeta h2 {
-  margin-bottom: 0.75rem;
-}
-
-.tarjeta p {
-  margin-bottom: 1.5rem;
-  opacity: 0.85;
-  line-height: 1.5;
-}
-
-.contador-caja {
-  font-size: 3.5rem;
-  font-weight: bold;
-  margin: 1.5rem 0;
-  color: var(--primario);
-}
-
-.botones-grupo {
-  display: flex;
-  gap: 0.75rem;
-  justify-content: center;
-}
-
-button {
-  cursor: pointer;
-  padding: 0.6rem 1.2rem;
-  border-radius: 8px;
-  font-size: 1rem;
-  font-weight: 500;
-  border: none;
-  transition: opacity 0.2s, background-color 0.2s;
-}
-
-.boton {
-  background-color: var(--primario);
-  color: #ffffff;
-}
-
-.boton:hover {
-  background-color: var(--primario-hover);
-}
-
-.boton-secundario {
-  background-color: transparent;
+.btn-icono {
+  background: var(--btn-fondo);
   color: var(--texto);
   border: 1px solid var(--borde);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
 }
 
-.boton-secundario:hover {
-  opacity: 0.75;
+.btn-icono:hover {
+  border-color: var(--acento);
+}
+
+.avatar {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--acento), #7c4d27);
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 1px;
+}
+
+.perfil h1 {
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+
+.bio {
+  font-size: 0.92rem;
+  color: var(--subtexto);
+  line-height: 1.45;
+  margin-bottom: 24px;
+}
+
+.enlaces {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.link-btn {
+  display: block;
+  text-decoration: none;
+  background-color: var(--btn-fondo);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  padding: 15px 20px;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 0.98rem;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.link-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--acento);
+}
+
+.link-btn.destacado {
+  background-color: var(--acento);
+  color: #ffffff;
+  border-color: var(--acento);
+}
+
+.link-btn.destacado:hover {
+  background-color: var(--acento-hover);
+}
+
+.pie {
+  margin-top: 26px;
+  font-size: 0.8rem;
+  color: var(--subtexto);
+}
+
+#mensaje-estado {
+  color: var(--acento);
+  font-weight: 600;
+  min-height: 18px;
+  margin-bottom: 6px;
 }
