@@ -1,0 +1,114 @@
+:root {
+  --fondo: #f4f6f8;
+  --tarjeta: #ffffff;
+  --texto: #1e293b;
+  --primario: #2563eb;
+  --primario-hover: #1d4ed8;
+  --borde: #e2e8f0;
+}
+
+/* Variables cuando se activa el modo oscuro */
+body.modo-oscuro {
+  --fondo: #0f172a;
+  --tarjeta: #1e293b;
+  --texto: #f8fafc;
+  --primario: #3b82f6;
+  --primario-hover: #60a5fa;
+  --borde: #334155;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: var(--fondo);
+  color: var(--texto);
+  transition: background-color 0.3s, color 0.3s;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  background-color: var(--tarjeta);
+  border-bottom: 1px solid var(--borde);
+}
+
+.contenedor {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.tarjeta {
+  background-color: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 2.5rem;
+  max-width: 450px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.tarjeta h2 {
+  margin-bottom: 0.75rem;
+}
+
+.tarjeta p {
+  margin-bottom: 1.5rem;
+  opacity: 0.85;
+  line-height: 1.5;
+}
+
+.contador-caja {
+  font-size: 3.5rem;
+  font-weight: bold;
+  margin: 1.5rem 0;
+  color: var(--primario);
+}
+
+.botones-grupo {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+button {
+  cursor: pointer;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  border: none;
+  transition: opacity 0.2s, background-color 0.2s;
+}
+
+.boton {
+  background-color: var(--primario);
+  color: #ffffff;
+}
+
+.boton:hover {
+  background-color: var(--primario-hover);
+}
+
+.boton-secundario {
+  background-color: transparent;
+  color: var(--texto);
+  border: 1px solid var(--borde);
+}
+
+.boton-secundario:hover {
+  opacity: 0.75;
+}
